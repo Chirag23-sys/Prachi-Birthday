@@ -1,0 +1,32 @@
+:root{--leaf:#24483f;--cream:#fffdf7;--petal:#f8d9de;--sun:#f5c542;--ink:#2b2b2b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--petal);color:var(--ink);font:1.05rem/1.7 Nunito,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2,figcaption,.cake{font-family:Gaegu,cursive;line-height:1.15}
+h1{font-size:clamp(3rem,8vw,5.5rem);margin-bottom:1rem}
+h2{font-size:2.5rem;margin-bottom:1.5rem}
+header{min-height:100vh;display:flex;flex-wrap:wrap;gap:3rem;align-items:center;justify-content:center;padding:2rem;background:var(--leaf);color:var(--cream)}
+header>div{max-width:28rem}
+img{display:block;width:100%}
+.photo{background:#fff;color:var(--ink);padding:12px;box-shadow:0 12px 28px #0003;transform:rotate(-2deg)}
+.hero{width:min(340px,85vw)}
+figcaption{font-size:1.4rem;padding:.8rem 0 .2rem}
+.btn{display:inline-block;margin-top:1.5rem;padding:.8rem 1.6rem;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:700 1rem Nunito,sans-serif;text-decoration:none;cursor:pointer}
+main{max-width:900px;margin:auto;padding:4rem 1.25rem}
+.grid{columns:2 280px;column-gap:2rem}
+.grid figure{break-inside:avoid;margin-bottom:2rem}
+.grid figure:nth-child(even){transform:rotate(2deg)}
+section{margin-top:4rem}
+#candles{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;max-width:380px;margin:2rem auto 0}
+.candle{width:34px;height:66px;border:0;background:none;position:relative;cursor:pointer}
+.candle::after{content:"";position:absolute;bottom:0;left:13px;width:8px;height:40px;background:repeating-linear-gradient(45deg,#fff 0 5px,var(--leaf) 5px 9px)}
+.candle::before{content:"";position:absolute;bottom:42px;left:10px;width:14px;height:20px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--sun);box-shadow:0 0 14px var(--sun);animation:flicker .6s infinite alternate}
+.candle.out::before{display:none}
+@keyframes flicker{to{transform:scale(.85,1.1)}}
+.cake{max-width:380px;margin:auto;padding:1.5rem;font-size:4rem;color:var(--leaf);background:var(--cream);border-top:20px solid #e8919f;border-radius:18px}
+.note{background:var(--cream);padding:2.5rem 1.5rem;border-radius:8px}
+.note p{max-width:34rem;margin:0 auto 1rem}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+:focus-visible{outline:3px solid var(--sun)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.confetti{display:none}}
